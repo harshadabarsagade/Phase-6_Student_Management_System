@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedback</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>All Student Feedback</h1>
+    
+
+    <div id="feedbackList" class="feedback-list"></div>
+
+    <script>
+        const feedbackList = document.getElementById("feedbackList");
+
+        fetch("http://localhost:5001/feedback")
+            .then(response => response.json())
+            .then(feedbacks => {
+
+                feedbacks.forEach(feedback => {
+
+                    const div = document.createElement("div");
+
+                    div.className = "feedback-card";
+
+                    div.innerHTML = `
+                        <h3>${feedback.name}</h3>
+                        <p class="rating">⭐ ${feedback.rating}/5</p>
+                        <p>${feedback.comments}</p>
+                    `;
+
+                    feedbackList.appendChild(div);
+                });
+
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    </script>
+
+</body>
+</html>
